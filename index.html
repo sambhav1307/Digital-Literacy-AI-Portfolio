@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sambhav Jain — Animated Portfolio</title>
+  <meta name="description" content="Sambhav Jain — 1st year B.Tech student at JECRC University, Jaipur. Animated portfolio using Three.js + TailwindCSS." />
+
+  <!-- Tailwind CDN (quick prototype) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (minified) -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+
+  <style>
+    /* Small visual helpers */
+    html,body,#app { height: 100%; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    /* The canvas sits behind content */
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; }
+    /* content wrapper sits above */
+    .content { position: relative; z-index: 10; }
+    /* subtle glass effect for cards */
+    .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body class="bg-gray-900 text-slate-100">
+  <!-- Three.js background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div id="app" class="content min-h-screen flex flex-col">
+    <!-- NAV -->
+    <header class="w-full py-6 px-6 md:px-12 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-semibold">SJ</div>
+        <div>
+          <div class="text-sm font-medium">Sambhav Jain</div>
+          <div class="text-xs text-slate-300">B.Tech (1st year) — JECRC University</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 items-center text-sm text-slate-300">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 glass rounded-md">Menu</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="flex-1 px-6 md:px-12 py-10 flex flex-col md:flex-row items-center gap-8">
+      <section class="max-w-2xl glass p-8 rounded-2xl shadow-2xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-pink-400">Sambhav Jain</span></h1>
+        <p class="mt-4 text-slate-300">A 1st year B.Tech student at <strong>JECRC University</strong> living in <strong>Jaipur</strong>. I build small web experiments and enjoy learning WebGL, JavaScript and creative UI.</p>
+
+        <div class="mt-6 flex gap-3">
+          <a href="#projects" class="px-4 py-2 rounded-lg glass hover:scale-105 transform transition">See Projects</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 transition">Get in touch</a>
+        </div>
+
+        <div class="mt-6 text-sm text-slate-400">
+          <div><strong>Skills:</strong> HTML • JS • Three.js • Tailwind • Basic C++</div>
+          <div class="mt-2"><strong>Interests:</strong> Graphics, Physics, AI, Problem solving</div>
+        </div>
+      </section>
+
+      <!-- small profile card -->
+      <aside class="w-full md:w-96 glass p-6 rounded-2xl flex flex-col gap-4 items-start">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-yellow-400 flex items-center justify-center font-bold text-black">SJ</div>
+          <div>
+            <div class="text-lg font-semibold">Sambhav Jain</div>
+            <div class="text-sm text-slate-300">B.Tech — JECRC University</div>
+          </div>
+        </div>
+        <div class="text-slate-300 text-sm">Seeking opportunities to learn and collaborate. I build experiments that mix visuals and interactivity.</div>
+
+        <div class="w-full flex gap-2">
+          <a class="flex-1 text-center py-2 rounded-md border border-slate-700 text-sm" href="#">Resume</a>
+          <a class="flex-1 text-center py-2 rounded-md bg-emerald-500 text-black text-sm" href="#contact">Email</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- About / Projects / Contact -->
+    <section id="about" class="px-6 md:px-12 py-10">
+      <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-start">
+        <div class="glass p-6 rounded-xl">
+          <h2 class="text-2xl font-bold">About</h2>
+          <p class="mt-3 text-slate-300">I am a first year B.Tech student at JECRC University, Jaipur. I like experimenting with WebGL and building small interactive UIs. Right now I'm learning Three.js and exploring creative coding.</p>
+          <ul class="mt-4 text-slate-300 list-disc pl-5">
+            <li>Currently learning: Three.js, advanced JavaScript</li>
+            <li>Hobbies: Competitive programming, sketching, reading</li>
+          </ul>
+        </div>
+
+        <div class="glass p-6 rounded-xl">
+          <h2 class="text-2xl font-bold">Quick Stats</h2>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg bg-white/5">
+              <div class="text-3xl font-bold">1</div>
+              <div class="text-slate-300 text-sm">Year of study</div>
+            </div>
+            <div class="p-4 rounded-lg bg-white/5">
+              <div class="text-3xl font-bold">Jaipur</div>
+              <div class="text-slate-300 text-sm">Location</div>
+            </div>
+            <div class="p-4 rounded-lg bg-white/5">
+              <div class="text-3xl font-bold">JS</div>
+              <div class="text-slate-300 text-sm">Favourite language</div>
+            </div>
+            <div class="p-4 rounded-lg bg-white/5">
+              <div class="text-3xl font-bold">Three.js</div>
+              <div class="text-slate-300 text-sm">Favourite library</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="px-6 md:px-12 py-10">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl font-bold mb-6">Projects</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="glass p-5 rounded-xl">
+            <h3 class="font-semibold">WebGL Particles</h3>
+            <p class="text-sm text-slate-300 mt-2">A particle system visualising points in 3D with mouse interaction.</p>
+          </article>
+          <article class="glass p-5 rounded-xl">
+            <h3 class="font-semibold">Portfolio</h3>
+            <p class="text-sm text-slate-300 mt-2">This animated portfolio (you can reuse this file!).</p>
+          </article>
+          <article class="glass p-5 rounded-xl">
+            <h3 class="font-semibold">Learning DSA</h3>
+            <p class="text-sm text-slate-300 mt-2">Mini projects solving algorithmic problems in C++.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="px-6 md:px-12 py-12">
+      <div class="max-w-4xl mx-auto glass p-6 rounded-xl flex flex-col md:flex-row justify-between items-center">
+        <div>
+          <h3 class="text-xl font-bold">Get in touch</h3>
+          <p class="text-slate-300 mt-2">Email: <a class="text-emerald-300" href="mailto:example@example.com">example@example.com</a> — Jaipur, India</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-3">
+          <a class="px-4 py-2 rounded-md border" href="#">LinkedIn</a>
+          <a class="px-4 py-2 rounded-md border" href="#">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Minimal JS: Three.js background + small UI interactivity -->
+  <script>
+    // -- Responsive three.js particle background --
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
+    camera.position.z = 30;
+
+    // create points geometry
+    const COUNT = 1200;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(COUNT * 3);
+    const sizes = new Float32Array(COUNT);
+
+    for (let i = 0; i < COUNT; i++) {
+      const i3 = i * 3;
+      positions[i3 + 0] = (Math.random() - 0.5) * 120; // x
+      positions[i3 + 1] = (Math.random() - 0.5) * 60;  // y
+      positions[i3 + 2] = (Math.random() - 0.5) * 80;  // z
+      sizes[i] = Math.random() * 1.5 + 0.5;
+    }
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+    // simple shader material for glowing points
+    const material = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: window.devicePixelRatio }
+      },
+      vertexShader: `
+        attribute float size;
+        varying float vSize;
+        uniform float uTime;
+        void main() {
+          vec3 pos = position;
+          // a tiny, slow float wave for life
+          pos.x += sin((uTime * 0.2) + position.y * 0.05) * 0.6;
+          vSize = size;
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = size * (200.0 / -mvPosition.z);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        varying float vSize;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          float alpha = smoothstep(0.5, 0.0, d);
+          // soft circular point
+          gl_FragColor = vec4(0.9, 0.6, 1.0, alpha * 0.9);
+        }
+      `
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    // resize handler
+    function resize() {
+      const w = innerWidth;
+      const h = innerHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    addEventListener('resize', resize, false);
+    resize();
+
+    // mouse parallax
+    let mouseX = 0, mouseY = 0;
+    addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / innerHeight) * 2 + 1;
+    });
+
+    // animate
+    const clock = new THREE.Clock();
+    function animate() {
+      const t = clock.getElapsedTime();
+      material.uniforms.uTime.value = t;
+
+      // gentle rotation + parallax
+      points.rotation.y = Math.sin(t * 0.07) * 0.12 + mouseX * 0.2;
+      points.rotation.x = Math.cos(t * 0.03) * 0.06 + mouseY * 0.12;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // small UI: mobile menu (toggle)
+    const menuBtn = document.getElementById('menuBtn');
+    let menuOpen = false;
+    menuBtn && menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      alert('Mobile menu placeholder — you can wire real nav here.');
+    });
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (href.length > 1) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // helpful: let user download this page as HTML file (for convenience)
+    // (Note: not used automatically, provided as utility if you want to wire a button)
+    function downloadHTML(filename = 'sambhav-portfolio.html') {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Expose to window for dev convenience
+    window.downloadHTML = downloadHTML;
+  </script>
+</body>
+</html>
